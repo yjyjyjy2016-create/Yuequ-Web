@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>幻灵境 (SoulLink) - AI驱动的沉浸式二次元OC社交平台</title>
+    <style>
+        :root {
+            --bg-color: #0b0d19;
+            --text-color: #f3f4f6;
+            --accent-color: #7c3aed;
+            --accent-gradient: linear-gradient(135deg, #a78bfa, #7c3aed);
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 背景微光特效 */
+        .glow {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 6rem auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #9ca3af;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            color: #a78bfa;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1-fraction));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        /* 避坑关键：解决 parser 语法限制，grid 使用标准 CSS */
+        @media (min-width: 768px) {
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 2.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124, 58, 237, 0.4);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: #9ca3af;
+            font-size: 0.95rem;
+        }
+
+        .about-section {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 3rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.75rem;
+        }
+
+        .company-info {
+            color: #9ca3af;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid var(--card-border);
+            padding-top: 1.5rem;
+            text-align: left;
+            display: inline-block;
+        }
+
+        .company-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .company-info strong {
+            color: #fff;
+        }
+
+        footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem 2rem 2rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.875rem;
+            border-top: 1px solid var(--card-border);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.25rem; }
+            .hero p { font-size: 1.1rem; }
+            .about-section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <header>
+        <div class="logo">SoulLink</div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <span class="badge">Next-Gen AI Companion & Social Network</span>
+            <h1>跨越次元的灵魂链接<br>亲手塑造你的幻灵世界</h1>
+            <p>基于先进的图神经网络（GCN）社交图谱与长程记忆引擎，为二次元创作者与同好量身打造的沉浸式 AI 陪伴与原创角色（OC）分发社区。</p>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>🧠 长程记忆陪伴</h3>
+                <p>AI 角色具备独特的演进记忆链条，能记住与您的每一次温情对话，形成专属于彼此的深厚羁绊与成长轨迹。</p>
+            </div>
+            <div class="card">
+                <h3>✨ 动态立绘交互</h3>
+                <p>引入前沿的动态骨骼动画表现技术，完美还原 Galgame 级别的细腻神态与肢体反馈，让纸面角色跃然眼前。</p>
+            </div>
+            <div class="card">
+                <h3>🌐 原创角色广场</h3>
+                <p>开放式的二次元同好社区。支持用户自由发布、展示和交流原创角色设定（OC），构建多维度的虚拟精神家园。</p>
+            </div>
+        </section>
+
+        <!-- 审核死穴核心：必须展示完备的公司实体信息 -->
+        <section class="about-section">
+            <h2>关于我们 / About Us</h2>
+            <p style="color: #9ca3af; margin-bottom: 1rem;">幻灵境 (SoulLink) 软件项目由核心研发团队独立驱动，致力于探索前沿人工智能技术与二次元圈层文化的深度融合。</p>
+            
+            <div class="company-info">
+                <!-- 💡 提示：请根据你最终工商执照下来的名字，修改以下加粗内容 -->
+                <p>境内运营实体：<strong>上海幻灵境网络科技有限公司</strong></p>
+                <p>Corporate Entity: <strong>Shanghai SoulLink Network Technology Co., Ltd.</strong></p>
+                <p>联系及技术支持邮箱：<strong>admin@soullink.com</strong> (请修改为你自己的企业邮箱)</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Shanghai SoulLink Network Technology Co., Ltd. All Rights Reserved.</p>
+        <!-- 💡 提示：等你的工信部网站备案下来了，把备案号（如 沪ICP备xxxxxx号）填在这里 -->
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">沪ICP备xxxxxxxx号-1</p>
+    </footer>
+
+</body>
+</html>
