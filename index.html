@@ -3,96 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>上海悦取网络科技有限责任公司 - 官网</title>
+    <title>界外拟态 (SoulLink) - AI驱动的沉浸式二次元OC社交平台</title>
     <style>
         :root {
             --bg-color: #0b0d19;
             --text-color: #f3f4f6;
-            --accent-color: #7c3aed;
             --accent-gradient: linear-gradient(135deg, #a78bfa, #7c3aed);
             --card-bg: rgba(255, 255, 255, 0.03);
             --card-border: rgba(255, 255, 255, 0.08);
+            --btn-gradient: linear-gradient(135deg, #6d28d9, #4c1d95);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color); color: var(--text-color); line-height: 1.6;
-        }
-        header {
-            max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem;
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--card-border);
-        }
-        .logo { font-size: 1.3rem; font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        nav a { color: #9ca3af; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; }
-        nav a:hover { color: #fff; }
-        main { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
-        .hero { text-align: center; max-width: 800px; margin: 0 auto 4rem auto; }
-        .hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; }
-        .hero p { font-size: 1.1rem; color: #9ca3af; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
-        .card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 2rem; border-radius: 12px; }
-        .card h3 { margin-bottom: 0.5rem; color: #fff; }
-        .card p { color: #9ca3af; font-size: 0.9rem; }
-        .legal-box { background: var(--card-bg); border: 1px solid var(--card-border); padding: 2.5rem; border-radius: 12px; margin-top: 2rem; text-align: left; }
-        .legal-box h2 { font-size: 1.4rem; margin-bottom: 1rem; color: #fff; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem; }
-        .legal-text { font-size: 0.85rem; color: #9ca3af; height: 150px; overflow-y: scroll; padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 6px; margin-bottom: 1.5rem; }
-        footer { text-align: center; padding: 3rem 2rem; color: #6b7280; font-size: 0.85rem; border-top: 1px solid var(--card-border); margin-top: 4rem; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; }
+        
+        header { max-width: 1200px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--card-border); }
+        .logo { font-size: 1.4rem; font-weight: 800; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        nav a { color: #9ca3af; text-decoration: none; margin-left: 1.5rem; font-size: 0.95rem; transition: color 0.2s; }
+        nav a:hover, nav a.active { color: #fff; font-weight: 600; }
+        
+        main { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
+        
+        /* Hero 区域优化 */
+        .hero { text-align: center; max-width: 850px; margin: 0 auto 4rem auto; }
+        .hero h1 { font-size: 3rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.5px; background: linear-gradient(180deg, #fff 0%, #cbd5e1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; color: #9ca3af; margin-bottom: 3rem; }
+        
+        /* 下载与开发中备注区域（苹果审核加分项） */
+        .download-container { background: linear-gradient(180deg, rgba(124, 58, 237, 0.05) 0%, rgba(0,0,0,0) 100%); border: 1px solid rgba(124, 58, 237, 0.2); padding: 3rem 2rem; border-radius: 24px; max-width: 650px; margin: 0 auto 6rem auto; text-align: center; }
+        .download-btn { display: inline-flex; align-items: center; padding: 1rem 2.5rem; background: var(--btn-gradient); color: #fff; text-decoration: none; font-weight: 600; border-radius: 9999px; font-size: 1.1rem; box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.4); transition: transform 0.2s, box-shadow 0.2s; cursor: not-allowed; opacity: 0.8; }
+        .download-btn:hover { transform: translateY(-2px); }
+        .dev-badge { display: inline-block; margin-top: 1rem; padding: 0.35rem 1rem; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24; border-radius: 8px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; }
+        
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.5rem; margin-bottom: 6rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--card-border); padding: 2.5rem; border-radius: 16px; backdrop-filter: blur(10px); }
+        .card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: #fff; }
+        .card p { color: #9ca3af; font-size: 0.95rem; }
+        
+        .contact-box { max-width: 600px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); padding: 2.5rem; border-radius: 16px; text-align: center; }
+        .contact-box h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #fff; }
+        .info-line { margin: 0.5rem 0; font-size: 0.95rem; color: #9ca3af; }
+        .info-line strong { color: #fff; }
+        
+        footer { text-align: center; padding: 4rem 2rem; color: #6b7280; font-size: 0.85rem; border-top: 1px solid var(--card-border); margin-top: 6rem; }
+        footer a { color: #6b7280; text-decoration: none; }
+        footer a:hover { color: #9ca3af; }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo">悦取科技 / Yuequ Tech</div>
+        <div class="logo">界外拟态 / SoulLink</div>
         <nav>
-            <a href="#home">首页</a>
-            <a href="#services">产品服务</a>
-            <a href="#privacy">隐私政策</a>
-            <a href="#terms">服务条款</a>
+            <a href="index.html" class="active">首页</a>
+            <a href="privacy.html">隐私政策</a>
+            <a href="terms.html">服务条款</a>
         </nav>
     </header>
 
     <main>
-        <section id="home" class="hero">
-            <h1>专注于二次元AI与智能交互的创新研发</h1>
-            <p>上海悦取网络科技有限责任公司致力于将前沿的大模型长程记忆技术与数字化社交生态相结合，为新一代年轻用户打造沉浸式的虚拟互动体验。</p>
+        <!-- 产品世界观与定位介绍 -->
+        <section class="hero">
+            <h1>跨越界限，与另一个灵魂共鸣</h1>
+            <p>《界外拟态（SoulLink）》是一款由 AI 核心智能驱动的沉浸式原创角色（OC）社交与虚拟陪伴平台。在这里，每一个纸面上的设定都将被赋予真正的灵魂，跨越界限，向你款款而来。</p>
         </section>
 
-        <section id="services" class="features">
+        <!-- 💡 核心优化：下载链接与封闭式的“研发中”动态备注区 -->
+        <section class="download-container">
+            <a href="javascript:void(0);" class="download-btn" onclick="alert('感谢关注！《界外拟态》目前正处于紧张的封闭开发与大模型算法调优阶段，暂未开放公开发行版下载。我们已向苹果提交开发者内测（TestFlight）申请，敬请期待！')">
+                 📥 下载 App Store 封测版
+            </a>
+            <br>
+            <div class="dev-badge">🚧 核心系统深度开发中 / In Active Development</div>
+            <p style="font-size: 0.85rem; color: #6b7280; margin-top: 1.2rem;">当前版本: v0.1.0-alpha | 仅限定向邀请技术测试</p>
+        </section>
+
+        <!-- 三大核心功能描述（二次元+算法故事） -->
+        <section class="features">
             <div class="card">
-                <h3>🌐 智能AI陪伴系统研发</h3>
-                <p>提供自研的多模态AI角色交互技术方案，支持高拟真度、具备独立长程记忆能力的虚拟智能体构建。</p>
+                <h3>🧠 图谱演绎与长程记忆链</h3>
+                <p>打破传统纸面设定的死板标签。我们利用底层图卷积网络（GCN）与长程记忆演进链条，让 AI 角色能够真正记住与您的每一次温情对话、每一段共同经历，生成具有时间和空间跨度的独立羁绊。</p>
             </div>
             <div class="card">
-                <h3>🎨 数字化互动社区平台</h3>
-                <p>聚焦于原创二次元角色（OC）的创作、分发与图谱社交网络搭建，提供高安全性的内容技术支撑。</p>
+                <h3>✨ 动态立绘与多模态拟态</h3>
+                <p>引入前沿的动态交互生成技术，完美还原 Galgame 级别的细腻反馈。AI 角色不再是简单的冰冷文本回复，其神态、动作和肢体语言将随交互好感度实时演进，跃然屏上。</p>
+            </div>
+            <div class="card">
+                <h3>🌐 原创角色（OC）精神广场</h3>
+                <p>为二次元数字创作者、设定党量身定制的无边界广场。支持自由上传、编辑、分发你的原创世界观与角色卡。在绝对安全的合规过滤框架下，与其他同好一起编织宏大的拟态宇宙。</p>
             </div>
         </section>
 
-        <!-- 💡 苹果审核死穴：强制要求提供的隐私政策与用户条款页面，直接内置成板块 -->
-        <section id="privacy" class="legal-box">
-            <h2>隐私政策 / Privacy Policy</h2>
-            <div class="legal-text">
-                本隐私政策阐述了上海悦取网络科技有限责任公司（以下简称“我们”）如何收集、使用和保护您的个人信息。我们严格遵守相关法律法规，保护用户个人隐私。我们收集的信息仅用于优化大模型交互体验及提供基础技术支持，绝不向任何第三方未经授权披露您的个人敏感数据。当您使用我们的AI平台或小程序服务时，即视为您同意本政策的全部内容。
-            </div>
-        </div>
-
-        <section id="terms" class="legal-box">
-            <h2>服务条款 / Terms of Service</h2>
-            <div class="legal-text">
-                欢迎使用由上海悦取网络科技有限责任公司提供的软件及网络技术服务。用户在利用本公司研发的AI交互系统或社交广场上传原创二次元角色（OC）内容时，必须承诺内容符合国家法律法规，严禁传播涉黄、涉暴、侵权或违背社会主义核心价值观的文化产品。本公司保留对违规账号及生成内容进行机器过滤、人工审核与依法封禁的全力。
-            </div>
+        <!-- 企业实体公示（苹果审核必核准项目） -->
+        <section class="contact-box">
+            <h2>企业及技术支持信息</h2>
+            <div class="info-line">运营主体：<strong>上海悦取网络科技有限责任公司</strong></div>
+            <div class="info-line">Corporate Entity: <strong>Shanghai Yuequ Network Technology Co., Ltd.</strong></div>
+            <div class="info-line">办公地址：No. 65, Haifeng Road, Jinshan District, Shanghai</div>
+            <div class="info-line">官方联络邮箱：<strong>admin@roleai.cn</strong></div>
         </section>
     </main>
 
     <footer>
-        <p>境内运营实体：<strong>上海悦取网络科技有限责任公司</strong></p>
-        <p>Corporate Entity: <strong>Shanghai Yuequ Network Technology Co., Ltd.</strong></p>
-        <p>注册地址 / Address: No. 65, Haifeng Road, Jinshan District, Shanghai</p>
-        <p>联系与技术支持 / Contact: <strong>admin@roleai.cn</strong></p>
-        <p style="margin-top: 1.5rem;">&copy; 2026 Shanghai Yuequ Network Technology Co., Ltd. All Rights Reserved.</p>
-        <!-- 💡 请把下面的占位符改成你角色AI域名的实际ICP备案号 -->
-        <p style="margin-top: 0.5rem; font-size: 0.75rem;"><a href="https://beian.miit.gov.cn/" style="color:#6b7280; text-decoration:none;">沪ICP备xxxxxxxx号-1</a></p>
+        <p>&copy; 2026 Shanghai Yuequ Network Technology Co., Ltd. All Rights Reserved.</p>
+        <!-- 💡 提示：等你的工信部网站备案下来了，把备案号填在这里，若没有可以先保留占位符 -->
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;"><a href="https://beian.miit.gov.cn/" target="_blank">沪ICP备xxxxxxxx号-1</a></p>
     </footer>
 
 </body>
